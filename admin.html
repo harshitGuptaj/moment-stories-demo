@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Studio Admin | Moment Stories</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1917'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='38' fill='%23b08d57' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261204ap">
+</head>
+<body class="admin-page">
+<header class="admin-top">
+  <a class="admin-brand" href="index.html"><strong>Moment Stories</strong><span>Studio admin</span></a>
+  <a class="admin-site-link" href="index.html">View site &nearr;</a>
+</header>
+
+<main class="admin-main">
+  <section class="admin-gate" id="admin-setup" hidden>
+    <span class="eyebrow">Setup needed</span>
+    <h1>Connect the database.</h1>
+    <p class="lead">Add the Supabase project URL and publishable key in <code>js/supabase-config.js</code>, run <code>supabase/schema.sql</code>, then create an Auth user in Supabase.</p>
+    <p class="admin-hint">Once connected, this page becomes the private inbox.</p>
+  </section>
+
+  <section class="admin-gate" id="admin-login" hidden>
+    <span class="eyebrow">Private area</span>
+    <h1>Studio inbox.</h1>
+    <p class="lead">Sign in to see every enquiry in one place.</p>
+    <form id="admin-login-form" class="admin-login-form">
+      <div class="field"><label for="admin-email">Email</label><input id="admin-email" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="admin-password">Password</label><input id="admin-password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit" id="admin-login-btn">Sign in</button>
+      <p class="admin-msg" id="admin-login-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="admin-dashboard" hidden>
+    <div class="admin-dash-head">
+      <div>
+        <span class="eyebrow">Enquiries</span>
+        <h1>Everything, together.</h1>
+        <p class="lead">New submissions land here. Reply, mark progress or export the lot.</p>
+      </div>
+      <div class="admin-dash-actions">
+        <button class="btn btn--small btn--outline" type="button" id="admin-refresh">Refresh</button>
+        <button class="btn btn--small btn--outline" type="button" id="admin-export">Export CSV</button>
+        <button class="btn btn--small" type="button" id="admin-logout">Log out</button>
+      </div>
+    </div>
+
+    <div class="admin-stats" id="admin-stats"></div>
+
+    <div class="admin-toolbar">
+      <div class="admin-filters" id="admin-filters" role="group" aria-label="Filter enquiries">
+        <button class="is-active" type="button" data-status="all">All</button>
+        <button type="button" data-status="new">New</button>
+        <button type="button" data-status="contacted">Contacted</button>
+        <button type="button" data-status="booked">Booked</button>
+        <button type="button" data-status="closed">Closed</button>
+      </div>
+      <label class="admin-search"><span class="sr-only">Search enquiries</span><input id="admin-search" type="search" placeholder="Search name, email, message..."></label>
+    </div>
+
+    <p class="admin-note" id="admin-note" role="status"></p>
+    <div class="admin-list" id="admin-list"></div>
+    <p class="admin-empty" id="admin-empty" hidden>No enquiries match this view yet.</p>
+  </section>
+</main>
+
+<footer class="admin-foot"><span>Private dashboard &middot; Moment Stories</span><a href="contact.html">Contact page</a></footer>
+
+<script src="js/supabase-config.js?v=20261204ap"></script>
+<script src="js/admin.js?v=20261204ap"></script>
+</body>
+</html>
