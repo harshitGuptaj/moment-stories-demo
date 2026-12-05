@@ -747,7 +747,7 @@ if (form) {
       msg.classList.add('show');
     };
     const mailto = () => {
-      window.location.href = 'mailto:hello@momentstories.com?subject=' + encodeURIComponent((isBooking ? 'Date request from ' : 'Photography enquiry from ') + v('name')) + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:mail-momentstories.in@gmail.com?subject=' + encodeURIComponent((isBooking ? 'Date request from ' : 'Photography enquiry from ') + v('name')) + '&body=' + encodeURIComponent(body);
       showMessage(isBooking
         ? "Your email app will open with the date and details ready to send. We'll confirm availability within 24 hours."
         : 'Your email app will open with the enquiry ready to send. You can also message us on WhatsApp for an instant reply.');
@@ -826,7 +826,7 @@ if (waForm && waLinks.length) {
     if (dateLabel) message += ` on ${dateLabel}`;
     message += '.';
     if (name) message += ` My name is ${name}.`;
-    const href = `https://wa.me/919000000000?text=${encodeURIComponent(message.slice(0, 600))}`;
+    const href = `https://wa.me/917417381057?text=${encodeURIComponent(message.slice(0, 600))}`;
     waLinks.forEach((link) => { link.href = href; });
   };
   ['input', 'change'].forEach((eventName) => waForm.addEventListener(eventName, updateWhatsApp));
