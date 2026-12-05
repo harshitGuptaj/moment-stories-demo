@@ -1117,13 +1117,13 @@ function runPortfolioTransition(url) {
   overlay.innerHTML = `<div class="ps-camera">${portfolioCameraMarkup}</div><div class="ps-flash"></div><span class="ps-label">Moment Stories by Yash</span>`;
   document.body.appendChild(overlay);
   playPortfolioShutter();
-  window.setTimeout(() => overlay.classList.add('is-flashing'), 500);
+  window.setTimeout(() => overlay.classList.add('is-flashing'), 900);
   window.setTimeout(() => {
     try {
       sessionStorage.setItem('momentPortfolioShutter', '1');
     } catch (error) {}
     window.location.href = url.href;
-  }, 760);
+  }, 1160);
 }
 
 window.addEventListener('pageshow', (event) => {
@@ -1149,7 +1149,7 @@ document.addEventListener('click', (event) => {
   if (url.hash && url.pathname === window.location.pathname) return;
   if (!/\.html?$/.test(url.pathname) && url.pathname !== '/') return;
   const isPortfolio = /\/portfolio(?:\.html)?$/.test(url.pathname);
-  if (isPortfolio && !/\/portfolio\.html$/.test(window.location.pathname)) {
+  if (isPortfolio) {
     event.preventDefault();
     runPortfolioTransition(url);
     return;
