@@ -156,8 +156,8 @@ if (albumGallery) {
 
   const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
   const wide = window.matchMedia('(min-width: 901px)');
-  const labels = { all: 'The full collection', wedding: 'Weddings & Events', portrait: 'Fashion & Portrait', food: 'Food', commercial: 'Commercial' };
-  const places = { wedding: 'On location', portrait: 'Studio', food: 'Table', commercial: 'Set' };
+  const labels = { all: 'The full collection', event: 'Events', portrait: 'Fashion & Portrait', food: 'Food', commercial: 'Commercial' };
+  const places = { event: 'On location', portrait: 'Studio', food: 'Table', commercial: 'Set' };
   const pad = (n) => String(n).padStart(2, '0');
   const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const perPage = 4;
@@ -179,7 +179,7 @@ if (albumGallery) {
               <span class="album-cover-frame">
                 <span class="album-cover-eyebrow">Moment Stories</span>
                 <strong>The<br>Portfolio</strong>
-                <em>Weddings &middot; Portraits &middot; Food &middot; Brands</em>
+                <em>Events &middot; Portraits &middot; Food &middot; Brands</em>
                 <span class="album-cover-hint">Choose a chapter above</span>
               </span>
             </button>
