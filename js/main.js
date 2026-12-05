@@ -1042,7 +1042,83 @@ transitionLayer.className = 'page-transition';
 transitionLayer.setAttribute('aria-hidden', 'true');
 document.body.appendChild(transitionLayer);
 const reducePageMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+
+const portfolioCameraMarkup = `<svg viewBox="0 0 260 180" fill="none" aria-hidden="true">
+  <path d="M56 52 70 28h56l14 24" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="18" y="50" width="224" height="104" rx="20" stroke="currentColor" stroke-width="5"/>
+  <circle class="ps-lens-ring" cx="132" cy="102" r="42" stroke="currentColor" stroke-width="4"/>
+  <circle cx="132" cy="102" r="27" stroke="currentColor" stroke-width="3" opacity=".7"/>
+  <circle cx="132" cy="102" r="10" fill="currentColor"/>
+  <rect x="202" y="66" width="24" height="12" rx="4" stroke="currentColor" stroke-width="4"/>
+  <path d="M44 72h18M44 84h18" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+</svg>`;
+
+function playPortfolioShutter() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  let ctx;
+  try {
+    ctx = new AudioCtx();
+  } catch (error) {
+    return;
+  }
+  if (ctx.state === 'suspended' && typeof ctx.resume === 'function') ctx.resume().catch(() => {});
+  const now = ctx.currentTime;
+  const click = (at, low, high, length, level) => {
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
+    }
+    const source = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(high, at);
+    filter.frequency.exponentialRampToValueAtTime(low, at + length);
+    filter.Q.value = 0.8;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(level, at + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    source.start(at);
+    source.stop(at + length);
+  };
+  click(now, 900, 2600, 0.07, 0.35);
+  click(now + 0.085, 600, 1800, 0.14, 0.55);
+  window.setTimeout(() => {
+    if (ctx.state !== 'closed') ctx.close().catch(() => {});
+  }, 900);
+}
+
+function runPortfolioTransition(url) {
+  if (document.querySelector('.portfolio-shutter')) return;
+  document.body.classList.add('is-shooting-portfolio');
+  const overlay = document.createElement('div');
+  overlay.className = 'portfolio-shutter';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.innerHTML = `<div class="ps-camera">${portfolioCameraMarkup}</div><div class="ps-flash"></div><span class="ps-label">Moment Stories</span>`;
+  document.body.appendChild(overlay);
+  playPortfolioShutter();
+  window.setTimeout(() => overlay.classList.add('is-flashing'), 560);
+  window.setTimeout(() => {
+    try {
+      sessionStorage.setItem('momentPortfolioShutter', '1');
+    } catch (error) {}
+    window.location.href = url.href;
+  }, 980);
+}
+
+window.addEventListener('pageshow', (event) => {
+  document.body.classList.remove('is-leaving');
+  if (!event.persisted) return;
+  document.body.classList.remove('is-shooting-portfolio');
+  const shutter = document.querySelector('.portfolio-shutter');
+  if (shutter) shutter.remove();
+});
 document.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href]');
@@ -1058,6 +1134,12 @@ document.addEventListener('click', (event) => {
   if (url.origin !== window.location.origin) return;
   if (url.hash && url.pathname === window.location.pathname) return;
   if (!/\.html?$/.test(url.pathname) && url.pathname !== '/') return;
+  const isPortfolio = /\/portfolio(?:\.html)?$/.test(url.pathname);
+  if (isPortfolio && !/\/portfolio\.html$/.test(window.location.pathname)) {
+    event.preventDefault();
+    runPortfolioTransition(url);
+    return;
+  }
   event.preventDefault();
   document.body.classList.add('is-leaving');
   window.setTimeout(() => {
