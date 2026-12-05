@@ -1043,14 +1043,28 @@ transitionLayer.setAttribute('aria-hidden', 'true');
 document.body.appendChild(transitionLayer);
 const reducePageMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const portfolioCameraMarkup = `<svg viewBox="0 0 260 180" fill="none" aria-hidden="true">
-  <path d="M56 52 70 28h56l14 24" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="18" y="50" width="224" height="104" rx="20" stroke="currentColor" stroke-width="5"/>
-  <circle class="ps-lens-ring" cx="132" cy="102" r="42" stroke="currentColor" stroke-width="4"/>
-  <circle cx="132" cy="102" r="27" stroke="currentColor" stroke-width="3" opacity=".7"/>
-  <circle cx="132" cy="102" r="10" fill="currentColor"/>
-  <rect x="202" y="66" width="24" height="12" rx="4" stroke="currentColor" stroke-width="4"/>
-  <path d="M44 72h18M44 84h18" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+const portfolioCameraMarkup = `<svg viewBox="0 0 320 200" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="psLens" x1="168" y1="66" x2="168" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a3b29"/>
+      <stop offset=".55" stop-color="#17130f"/>
+      <stop offset="1" stop-color="#080706"/>
+    </linearGradient>
+  </defs>
+  <path d="M78 58 94 30h74l16 28" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="24" y="54" width="272" height="118" rx="24" fill="#0f0d0b" stroke="currentColor" stroke-width="5"/>
+  <rect x="38" y="68" width="244" height="90" rx="16" stroke="#b08d57" stroke-width="1.5" opacity=".5"/>
+  <circle cx="168" cy="113" r="47" fill="url(#psLens)" stroke="currentColor" stroke-width="5"/>
+  <circle cx="168" cy="113" r="35" stroke="#b08d57" stroke-width="3"/>
+  <circle class="ps-lens-ring" cx="168" cy="113" r="22" stroke="currentColor" stroke-width="3"/>
+  <circle cx="168" cy="113" r="9" fill="#b08d57"/>
+  <path d="M131 113h-8M205 113h8M168 76v8M168 142v8" stroke="#b08d57" stroke-width="2" opacity=".8"/>
+  <rect x="256" y="72" width="26" height="14" rx="4" stroke="currentColor" stroke-width="3"/>
+  <circle cx="62" cy="81" r="10" stroke="currentColor" stroke-width="3"/>
+  <circle cx="62" cy="81" r="4" fill="#b08d57"/>
+  <path d="M36 108h20M36 118h14" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <text x="62" y="148" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#b08d57">M</text>
+  <text x="62" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="4.5" letter-spacing="1.2" fill="#f3eee4" opacity=".7">BY YASH</text>
 </svg>`;
 
 function playPortfolioShutter() {
@@ -1100,16 +1114,16 @@ function runPortfolioTransition(url) {
   const overlay = document.createElement('div');
   overlay.className = 'portfolio-shutter';
   overlay.setAttribute('aria-hidden', 'true');
-  overlay.innerHTML = `<div class="ps-camera">${portfolioCameraMarkup}</div><div class="ps-flash"></div><span class="ps-label">Moment Stories</span>`;
+  overlay.innerHTML = `<div class="ps-camera">${portfolioCameraMarkup}</div><div class="ps-flash"></div><span class="ps-label">Moment Stories by Yash</span>`;
   document.body.appendChild(overlay);
   playPortfolioShutter();
-  window.setTimeout(() => overlay.classList.add('is-flashing'), 560);
+  window.setTimeout(() => overlay.classList.add('is-flashing'), 500);
   window.setTimeout(() => {
     try {
       sessionStorage.setItem('momentPortfolioShutter', '1');
     } catch (error) {}
     window.location.href = url.href;
-  }, 980);
+  }, 760);
 }
 
 window.addEventListener('pageshow', (event) => {

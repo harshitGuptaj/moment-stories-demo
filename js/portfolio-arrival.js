@@ -7,6 +7,6 @@
     root.classList.add('portfolio-arriving');
     window.setTimeout(function () {
       root.classList.remove('portfolio-arriving');
-    }, reduced ? 900 : 1500);
+    }, reduced ? 550 : 850);
   } catch (error) {}
 }());
